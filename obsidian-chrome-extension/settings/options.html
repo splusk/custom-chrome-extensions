@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <link rel="stylesheet" href="../theme/styles.css">
+  <title>Extension Settings</title>
+</head>
+<body style="width: 100%;">
+  <h1>Obsidian Share Extension Settings</h1>
+  <div>
+    <p>This extension requires that you have the Obsidian plugin <a href="https://vinzent03.github.io/obsidian-advanced-uri/">Advanced URI</a> installed.</p>
+  </div>
+  <div>
+    <h2>Custom Command Notes:</h2>
+    <p>Will override all other settings, but respect Shorten URL. It should given the format of: <i>key=value;key=value</i></p>
+    <p>Available variables: ${text}, ${url}</p>
+  </div>
+  <br /><br />
+  <form id="settings-form">
+    <div id="1">
+      <label for="vaultName_1">Vault Name:</label>
+      <input type="text" id="vaultName_1"/>
+      <br /><br />
+      <div>
+        <label>
+          <input style="vertical-align: middle;" type="checkbox" id="useDailyNote_1" />
+          Use Daily Note
+        </label>
+      </div>
+      <br />
+      <label for="vaultNameFile_1">File Path:</label>
+      <input type="text" id="vaultNameFile_1" />
+      <br /><br />
+      <div>
+        <label>
+          <input style="vertical-align: middle;" type="checkbox" id="saveAsPrivate_1" />
+          Shorten URL
+        </label>
+      </div>
+      <br />
+      <label for="vaultNameFile_1">Custom command:</label>
+      <input type="text" id="customCommand_1" />
+      <br /><br />
+    </div>
+    <hr>
+    <div id="2">
+      <br />
+      <div style="margin-top: 10px;">
+        <label>
+          <input style="vertical-align: middle;" type="checkbox" id="enableVault_2" defaultChecked="false"/>
+          Enable additional vault
+        </label>
+      </div>
+      <br />
+      <label for="vaultName_2">Vault Name:</label>
+      <input type="text" id="vaultName_2" />
+      <br /><br />
+      <div>
+        <label>
+          <input style="vertical-align: middle;" type="checkbox" id="useDailyNote_2" />
+          Use Daily Note
+        </label>
+      </div>
+      <br />
+      <label for="vaultNameFile_2">File Path:</label>
+      <input type="text" id="vaultNameFile_2" />
+      <br /><br />
+      <div>
+        <label>
+          <input style="vertical-align: middle;" type="checkbox" id="saveAsPrivate_2" />
+          Shorten URL
+        </label>
+      </div>
+      <br />
+      <label for="vaultNameFile_1">Custom command:</label>
+      <input type="text" id="customCommand_2" />
+      <br /><br />
+    </div>
+    <div style="display: flex; justify-content: center;">
+      <button type="button" id="saveSettingsButton">Save Settings</button>
+    </div>
+  </form>
+  <script src="options.js"></script>
+</body>
+</html>
