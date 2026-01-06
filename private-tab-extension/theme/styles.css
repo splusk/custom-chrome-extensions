@@ -1,0 +1,81 @@
+body {
+  font-family: Arial, sans-serif;
+  /* margin: 0; */
+  margin: auto;
+  padding: 0;
+  background-color: #1e1e2e;
+  color: #d9d9e3;
+  display: flex;
+  flex-direction: column;
+  width: 400px;
+  box-sizing: border-box;
+  border-radius: 10px !important;
+}
+
+#savedValues li {
+  font-size: large;
+  margin-bottom: 10px;
+}
+
+#savedValues li button {
+  border-radius: 12px;
+  color: #808080;
+  border: none;
+  float: right;
+}
+
+#savedForm {
+  margin-top: 10px;
+  text-align: center;
+}
+
+h1 {
+  text-align: center;
+}
+
+p {
+  font-size: 1rem;
+  text-align: center;
+  margin-left: 10px;
+}
+
+label {
+  font-size: medium;
+}
+
+input {
+  width: 250px;
+  height: 30px;
+}
+
+#saveUrl {
+  font-size: 1rem;
+  padding: 0.8rem 1.5rem;
+  margin: 0.5rem 0 1rem;
+  border: none;
+  border-radius: 8px;
+  background-color: #6a5acd;
+  color: white;
+  cursor: pointer;
+  transition: background-color 0.3s ease, transform 0.2s ease;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.3);
+  width: 100%;
+  max-width: 260px;
+}
+
+#saveUrl:hover {
+  background-color: #836fff;
+  transform: translateY(-2px);
+}
+
+#saveUrl:active {
+  background-color: #4b4aa8;
+  transform: translateY(0);
+}
+
+#saveUrl:disabled {
+  background-color: #cccccc;
+  color: #666666;
+  border-color: #cccccc;
+  cursor: not-allowed;
+}

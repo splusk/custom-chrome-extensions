@@ -1,3 +1,7 @@
-## Chrome Extensions
+# Chrome Extensions
 
-A place for my custom chrome extensions
+## Obsidian Share
+Extension to share url with Obsidian
+
+## Private Tab Browsing
+Support opening tabs automatically in incognito mode
