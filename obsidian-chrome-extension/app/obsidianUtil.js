@@ -81,17 +81,22 @@ const saveData = async (index, settings) => {
 
 const configureForm = async (settings) => {
   shareFields.forEach((field, counter) => {
-    const index = counter + 1;
-    field.textContent = `${field.textContent} to ${
-      settings[`vaultName_${index}`]
-    } Vault`;
-    field.disabled = !settings[`enableVault_${index}`];
-    field.addEventListener('click', async () => saveData(index, settings));
-    chrome.commands.onCommand.addListener((command) => {
-      if (index === 1 && command === 'trigger-button-action') {
-        saveData(index, settings);
-      }
-    });
+    if (!settings[`enableVault_${counter + 1}`]) {
+      console.log('Removing field for index', counter + 1);
+      field.remove();
+    } else {
+      const index = counter + 1;
+      field.textContent = `${field.textContent} to ${
+        settings[`vaultName_${index}`]
+      } Vault`;
+      field.disabled = !settings[`enableVault_${index}`];
+      field.addEventListener('click', async () => saveData(index, settings));
+      chrome.commands.onCommand.addListener((command) => {
+        if (index === 1 && command === 'trigger-button-action') {
+          saveData(index, settings);
+        }
+      });
+    }
   });
 };
 
