@@ -50,7 +50,7 @@ const saveData = async (index, settings) => {
     params.set('vault', settings[`vaultName_${index}`]);
     if (useDailyNote) {
       params.set('daily', 'true');
-      params.set('data', `- [${text}](${url})`);
+      params.set('data', `- [${text.trim()}](${url})`);
       params.set('mode', 'append');
     } else {
       params.set('filepath', `${settings[`vaultNameFile_${index}`]}.md`);
@@ -82,7 +82,6 @@ const saveData = async (index, settings) => {
 const configureForm = async (settings) => {
   shareFields.forEach((field, counter) => {
     if (!settings[`enableVault_${counter + 1}`]) {
-      console.log('Removing field for index', counter + 1);
       field.remove();
     } else {
       const index = counter + 1;
@@ -104,4 +103,16 @@ getSettings(configureForm);
 
 document.addEventListener('DOMContentLoaded', () => {
   document.getElementById('title')?.focus();
+});
+
+titleInput?.addEventListener('keydown', async (event) => {
+  if (event.key === 'Enter') {
+    event.preventDefault();
+    const firstEnabledButton = shareFields.find(
+      (field) => field && !field.disabled,
+    );
+    if (firstEnabledButton) {
+      firstEnabledButton.click();
+    }
+  }
 });
