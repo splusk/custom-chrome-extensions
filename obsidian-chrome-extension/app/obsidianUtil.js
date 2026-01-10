@@ -82,7 +82,8 @@ const saveData = async (index, settings) => {
 const configureForm = async (settings) => {
   shareFields.forEach((field, counter) => {
     if (!settings[`enableVault_${counter + 1}`]) {
-      field.remove();
+      const elements = document.querySelectorAll(`[id^="share_${counter + 1}"]`);
+      elements.forEach((el) => el.remove());
     } else {
       const index = counter + 1;
       field.textContent = `${field.textContent} to ${
