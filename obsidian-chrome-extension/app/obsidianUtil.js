@@ -53,7 +53,10 @@ const saveData = async (index, settings) => {
       params.set('data', `- [${text.trim()}](${url})`);
       params.set('mode', 'append');
     } else {
-      params.set('filepath', `${settings[`vaultNameFile_${index}`]}.md`);
+      const filepath = `${settings[`vaultNameFile_${index}`]}`.trim();
+      if (filepath !== '') {
+        params.set('filepath', `${settings[`vaultNameFile_${index}`]}.md`);
+      }
       if (hasCustomCommand) {
         const allParts = hasCustomCommand.split(';');
         allParts.forEach((part) => {
@@ -62,8 +65,8 @@ const saveData = async (index, settings) => {
             const key = parts[0].trim();
             const value = parts[1]
               .trim()
-              .replaceAll('${text}', text)
-              .replaceAll('${url}', url);
+              .replaceAll('${text}', `'${text}'`)
+              .replaceAll('${url}', `'${url}'`);
             params.set(key, value);
           }
         });
@@ -82,7 +85,9 @@ const saveData = async (index, settings) => {
 const configureForm = async (settings) => {
   shareFields.forEach((field, counter) => {
     if (!settings[`enableVault_${counter + 1}`]) {
-      const elements = document.querySelectorAll(`[id^="share_${counter + 1}"]`);
+      const elements = document.querySelectorAll(
+        `[id^="share_${counter + 1}"]`,
+      );
       elements.forEach((el) => el.remove());
     } else {
       const index = counter + 1;
