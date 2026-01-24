@@ -46,39 +46,33 @@ const saveData = async (index, settings) => {
     const hasCustomCommand = settings[`customCommand_${index}`];
     const text = titleInput.value || tab.title;
     const url = saveAsPrivate ? await getTinyUrl(tab.url) : tab.url;
-    const params = new URLSearchParams();
-    params.set('vault', settings[`vaultName_${index}`]);
-    if (useDailyNote) {
-      params.set('daily', 'true');
-      params.set('data', `- [${text.trim()}](${url})`);
-      params.set('mode', 'append');
+    if (hasCustomCommand) {
+      const customUri = hasCustomCommand
+        .trim()
+        .replaceAll('${text}', `'${text}'`)
+        .replaceAll('${url}', `'${url}'`);
+      const uri = `${customUri.toString().replaceAll('+', '%20')}`;
+      window.open(uri);
     } else {
+      const params = new URLSearchParams();
+      params.set('vault', settings[`vaultName_${index}`]);
       const filepath = `${settings[`vaultNameFile_${index}`]}`.trim();
       if (filepath !== '') {
         params.set('filepath', `${settings[`vaultNameFile_${index}`]}.md`);
       }
-      if (hasCustomCommand) {
-        const allParts = hasCustomCommand.split(';');
-        allParts.forEach((part) => {
-          const parts = part.split('=');
-          if (parts.length === 2) {
-            const key = parts[0].trim();
-            const value = parts[1]
-              .trim()
-              .replaceAll('${text}', `'${text}'`)
-              .replaceAll('${url}', `'${url}'`);
-            params.set(key, value);
-          }
-        });
+      if (useDailyNote) {
+        params.set('daily', 'true');
+        params.set('data', `- [${text.trim()}](${url})`);
+        params.set('mode', 'append');
       } else {
         params.set('data', `[${text}](${url})`);
         params.set('mode', 'append');
       }
+      const uri = `obsidian://adv-uri?${params
+        .toString()
+        .replaceAll('+', '%20')}`;
+      window.open(uri);
     }
-    const uri = `obsidian://adv-uri?${params
-      .toString()
-      .replaceAll('+', '%20')}`;
-    window.open(uri);
   }
 };
 

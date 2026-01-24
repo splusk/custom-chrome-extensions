@@ -55,7 +55,9 @@ const enableDisableElement = (element) => {
     }
   } else if (isVaultEnabled && elementId === `useDailyNote_${index}`) {
     const fileNameElement = getFieldById(`vaultNameFile_${index}`);
+    const customCommandElement = getFieldById(`customCommand_${index}`);
     fileNameElement.disabled = elementValue;
+    customCommandElement.disabled = elementValue;
   }
 };
 
