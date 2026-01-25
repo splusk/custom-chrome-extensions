@@ -57,8 +57,8 @@ const saveData = async (index, settings) => {
       const params = new URLSearchParams();
       params.set('vault', settings[`vaultName_${index}`]);
       const filepath = `${settings[`vaultNameFile_${index}`]}`.trim();
-      if (filepath !== '') {
-        params.set('filepath', `${settings[`vaultNameFile_${index}`]}.md`);
+      if (filepath === '') {
+        params.set('filepath', 'Chrome.md');
       }
       if (useDailyNote) {
         params.set('daily', 'true');
