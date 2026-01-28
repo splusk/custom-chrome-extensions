@@ -45,7 +45,9 @@ const saveData = async (index, settings) => {
     const saveAsPrivate = settings[`saveAsPrivate_${index}`];
     const hasCustomCommand = settings[`customCommand_${index}`];
     const text = titleInput.value || tab.title;
-    const url = saveAsPrivate ? await getTinyUrl(tab.url) : tab.url;
+    const url = saveAsPrivate
+      ? await getTinyUrl(tab.url)
+      : encodeURIComponent(tab.url);
     if (hasCustomCommand) {
       const customUri = hasCustomCommand
         .trim()
